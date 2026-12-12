@@ -5,7 +5,7 @@ import java.time.LocalDateTime;
 /**
  * Express order: requires an additional delivery fee (US5.2).
  */
-public class ExpressOrder extends TypedOrder {
+public final class ExpressOrder extends TypedOrder {
     /** Default extra delivery fee for express orders. */
     public static final double DEFAULT_EXTRA_FEE = 10.0;
 

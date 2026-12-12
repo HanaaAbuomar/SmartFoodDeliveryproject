@@ -32,7 +32,7 @@ public class ScheduledOrder extends TypedOrder {
      * @throws IllegalArgumentException if the time is in the past
      */
     public void setScheduledTime(LocalDateTime scheduledTime) {
-    	if (scheduledTime != null && scheduledTime.isBefore(LocalDateTime.now(ZoneId.systemDefault()))) {
+            if (scheduledTime != null && scheduledTime.isBefore(LocalDateTime.now(ZoneId.systemDefault()))) {
             throw new IllegalArgumentException("Scheduled time cannot be in the past");
         }
         this.scheduledTime = scheduledTime;

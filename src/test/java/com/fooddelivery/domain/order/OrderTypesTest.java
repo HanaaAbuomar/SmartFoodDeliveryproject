@@ -39,18 +39,19 @@ class OrderTypesTest {
 
     @Test
     void scheduledOrderDefaultsToScheduledType() {
-    	TypedOrder o = new ScheduledOrder("C1", LocalDateTime.of(2030, 1, 1, 12, 0));
+            TypedOrder o = new ScheduledOrder("C1", LocalDateTime.of(2099, 1, 1, 12, 0));
         assertEquals("SCHEDULED", o.getOrderType());
         assertEquals(0.0, o.getExtraDeliveryFee(), 0.001);
     }
 
     @Test
     void scheduledOrderIsValidOnlyForAFutureTime() {
-        LocalDateTime future = LocalDateTime.now().plusHours(3);
+        LocalDateTime now = LocalDateTime.of(2099, 1, 1, 12, 0);
+        LocalDateTime future = now.plusHours(3);
         ScheduledOrder o = new ScheduledOrder("C2", future);
-        assertDoesNotThrow(() -> o.validate(LocalDateTime.now()));
-        assertThrows(IllegalArgumentException.class, () -> o.validate(future.plusMinutes(1)));
-        assertThrows(IllegalArgumentException.class, () -> o.validate(future));
+        assertDoesNotThrow(() -> o.validate(now), "A future order must be valid");
+        assertThrows(IllegalArgumentException.class, () -> o.validate(future.plusMinutes(1)), "A later check time must be invalid");
+        assertThrows(IllegalArgumentException.class, () -> o.validate(future), "The same check time must be invalid");
     }
 
     @Test
